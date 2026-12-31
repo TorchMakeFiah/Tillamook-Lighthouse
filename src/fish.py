@@ -34,6 +34,9 @@ ROSTER = {
     'toadfish': 'Oyster Toadfish',
 }
 
+# >>> NEW_FISH
+ROSTER['lorem-ipsum'] = 'Lorem'
+# <<< NEW_FISH
 SHEETS = (
     ('bonnethead','sharpnose','blacktip','lizardfish','whiting','redfish'),
     ('sheepshead','pinfish','spadefish','flounder','hardhead','sailcat','ray','mullet'),
@@ -75,6 +78,17 @@ def catch_cells(path):
 
 @cache
 def sprite_source(slug):
+    # >>> NEW_FISH
+    mine = {'lorem-ipsum': ('catches.png', (1, 0))}
+    if slug in mine:
+        file, cell = mine[slug]
+        im = Image.open(Path(__file__).with_name(file)).convert('RGBA')
+        if cell is not None:
+            w, h = im.width // 2, im.height // 3
+            im = im.crop((cell[0] * w, cell[1] * h, (cell[0] + 1) * w, (cell[1] + 1) * h))
+        im.putalpha(im.getchannel('A').point(lambda a: 255 if a >= 115 else 0))
+        return im.crop(im.getbbox())
+    # <<< NEW_FISH
     if slug=='mangrove-snapper':
         return snapper()
     if slug in CATCHES:

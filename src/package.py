@@ -48,4 +48,8 @@ if __name__=='__main__':
         args.extend(['--exclude-module',module])
     for filename in ['tides.jpg','tides.ico','grid0.jpg','grid1.jpg','snapper.jpg','clouds.jpg','baits.png','dolphins.png','flight.png','lagoon.png','tide.png','jetty.png','wild.png','catches2.png','catches3.png','cycles.png','traffic.png','bridge.png','place-tower.png','place-shore1.png','place-shore2.png','place-marina.png','place-marsh1.png','place-marsh2.png','place-jetty1.png','place-jetty2.png','place-bar.png','place-pier.png','place-condo.png','gator.png','halifax-map.png','halifax-map-portrait.png','catches.png','props1.png','props2.png','ponce.jpg','marsh.jpg','waders.jpg','hammock.jpg','ThirdParty.txt']:
         args.extend(['--add-data',filename+';.'])
+    # >>> NEW_SPOT
+    for name in ['custom_weed.png', 'custom_weed.py', 'tilly_bg.png']:
+        args.extend(['--add-data', name + ';.'])
+    # <<< NEW_SPOT
     subprocess.run([*args,'tides.py'],check=True)

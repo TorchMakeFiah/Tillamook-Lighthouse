@@ -103,6 +103,10 @@ FISH = {
 }
 
 
+# >>> NEW_FISH
+FISH['lorem-ipsum'] = Fish((14, 2), (8, 0.4), 30, 20, 'Lorem ipsum dolor sit amet',
+    'ambusher', 'steady', 'diver', 'stoic', 'common', 'custom')
+# <<< NEW_FISH
 def limits(k):
     """(shortest, longest, lightest, heaviest) in the game."""
     f = FISH[k]

@@ -14,10 +14,10 @@ from PIL import Image
 PLACES = (-350, -120, 180, 390)  # left/right position of each clump (0 = middle)
 HEIGHT_Y = -166    # up/down of the clump's centre (below 0 = underwater)
 FRAMES = 8         # pictures per wave; more = smoother
-SPEED_MS = 180     # time per picture; bigger = slower, dreamier
-BEND = 7           # how far the tips sway, in pixels
-RIPPLES = 1.5      # number of S-bends from root to tip
-SEE_THROUGH = 0.35  # 1 = solid, 0 = invisible
+SPEED_MS = 500     # time per picture; bigger = slower, dreamier
+BEND = 20           # how far the tips sway, in pixels
+RIPPLES = 2.5      # number of S-bends from root to tip
+SEE_THROUGH = 0.55  # share of pixels kept: 1 = solid, 0.5 = lacy
 GLOW = (110, 170, 190)  # ghostly colour (red, green, blue)
 GLOW_MIX = 0.35    # 0 = original colours, 1 = all glow colour
 # -----------------------------------------------------
@@ -35,10 +35,20 @@ def _bend(art, phase):
 
 
 def _ghost(art):
-    """Tint toward GLOW and make it partly see-through."""
-    alpha = art.getchannel("A").point(lambda a: round(a * SEE_THROUGH))
-    tinted = Image.blend(art.convert("RGB"), Image.new("RGB", art.size, GLOW), GLOW_MIX)
-    tinted.putalpha(alpha)
+    """Tint toward GLOW, then punch a fine pattern of holes so water shows through.
+
+    Every pixel is either solid or empty. Half-transparent pixels are avoided
+    because they are the likely reason the earlier version did not show in game.
+    """
+    tinted = Image.blend(art.convert("RGB"), Image.new("RGB", art.size, GLOW), GLOW_MIX).convert("RGBA")
+    pattern = (0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5)   # 4 x 4 dither
+    old = art.getchannel("A")
+    new = Image.new("L", art.size, 0)
+    for y in range(art.height):
+        for x in range(art.width):
+            if old.getpixel((x, y)) >= 115 and pattern[y % 4 * 4 + x % 4] < SEE_THROUGH * 16:
+                new.putpixel((x, y), 255)
+    tinted.putalpha(new)
     return tinted
 
 
