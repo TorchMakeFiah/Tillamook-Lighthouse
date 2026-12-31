@@ -26,7 +26,7 @@ def icon():
 
 def sidebar():
     """The installer's side picture: the lighthouse from the title art."""
-    Image.open('tides.jpg').convert('RGB').crop((905,40,1224,650)).resize((164,314),Image.Resampling.LANCZOS).save('setup.bmp')
+    Image.open('launcher.jpg').convert('RGB').crop((905,40,1224,650)).resize((164,314),Image.Resampling.LANCZOS).save('setup.bmp')
 
 def notices():
     parts=['Third-party notices for Tides of the Halifax']
@@ -46,10 +46,14 @@ if __name__=='__main__':
     args=[sys.executable,'-m','PyInstaller','--onefile','--windowed','--noupx','--name','Tides','--icon','tides.ico','--collect-data','UnityPy']
     for module in EXCLUDED_MODULES:
         args.extend(['--exclude-module',module])
-    for filename in ['tides.jpg','tides.ico','grid0.jpg','grid1.jpg','snapper.jpg','clouds.jpg','baits.png','dolphins.png','flight.png','lagoon.png','tide.png','jetty.png','wild.png','catches2.png','catches3.png','cycles.png','traffic.png','bridge.png','place-tower.png','place-shore1.png','place-shore2.png','place-marina.png','place-marsh1.png','place-marsh2.png','place-jetty1.png','place-jetty2.png','place-bar.png','place-pier.png','place-condo.png','gator.png','halifax-map.png','halifax-map-portrait.png','catches.png','props1.png','props2.png','ponce.jpg','marsh.jpg','waders.jpg','hammock.jpg','ThirdParty.txt']:
+    for filename in ['launcher.jpg','tides.ico','grid0.jpg','grid1.jpg','snapper.jpg','clouds.jpg','baits.png','dolphins.png','flight.png','lagoon.png','tide.png','jetty.png','wild.png','catches2.png','catches3.png','cycles.png','traffic.png','bridge.png','place-tower.png','place-shore1.png','place-shore2.png','place-marina.png','place-marsh1.png','place-marsh2.png','place-jetty1.png','place-jetty2.png','place-bar.png','place-pier.png','place-condo.png','gator.png','halifax-map.png','halifax-map-portrait.png','catches.png','props1.png','props2.png','ponce.jpg','marsh.jpg','waders.jpg','hammock.jpg','ThirdParty.txt']:
         args.extend(['--add-data',filename+';.'])
     # >>> NEW_SPOT
-    for name in ['custom_weed.png', 'custom_weed.py', 'tilly_bg.png']:
+    for name in ['custom_glow.py', 'custom_weed.png', 'custom_weed.py', 'tilly_bg.png']:
         args.extend(['--add-data', name + ';.'])
     # <<< NEW_SPOT
+    # >>> NEW_FISH
+    for name in ['tilly_catches.png', 'tilly_catches_2.png']:
+        args.extend(['--add-data', name + ';.'])
+    # <<< NEW_FISH
     subprocess.run([*args,'tides.py'],check=True)

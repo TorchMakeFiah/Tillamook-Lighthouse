@@ -11,6 +11,8 @@ MOD_NAME = "Tillamook Lighthouse"
 AUTHOR = "TorchMakeFiah"
 AREA = "Oregon Coast"            # match new_area() in new_area_spot.py
 FINISH_TEXT = "Ready. Close Cast n Chill, open the launcher and press Play."
+# Title picture: a .jpg or .png file in the project folder. "" = keep the current one.
+LAUNCHER_IMAGE = "tilly_title.jpg"
 # -------------------------------------
 
 # Keeps the original creator's credit, as his licence expects.
@@ -54,4 +56,22 @@ for pattern, new in (
 ):
     text = change(text, pattern, new)
 path.write_text(text, encoding="utf-8")
-print("Installer and launcher text updated.")
+# Title picture (also supplies the installer's side strip)
+if LAUNCHER_IMAGE:
+    from PIL import Image, ImageOps
+    picture = SRC.parent / LAUNCHER_IMAGE
+    if not picture.is_file():
+        raise SystemExit(f"setup_editor.py: {picture} not found")
+    with Image.open(picture) as im:             # 1344 x 756 is the original's size
+        ImageOps.fit(im.convert("RGB"), (1344, 756)).save(SRC / "launcher.jpg", quality=92)
+    for name, patterns in (
+        ("tides.py", (r"(Image\.open\(BASE/)'[^']+'",)),
+        ("package.py", (r"(Image\.open\()'[^']+\.jpg'(?=\)\.convert\('RGB'\)\.crop)",
+                        r"(for filename in \[)'[^']+\.jpg'")),
+    ):
+        path = SRC / name
+        text = path.read_text(encoding="utf-8")
+        for pattern in patterns:
+            text = change(text, pattern, "'launcher.jpg'")
+        path.write_text(text, encoding="utf-8")
+print("Installer and launcher updated.")

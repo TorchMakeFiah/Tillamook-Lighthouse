@@ -126,7 +126,7 @@ def NEW_FISH(
             isinstance(v, (int, float)) and v > 0 for v in pair), f"{label} must be (inches, pounds), both above 0")
     for i, unit in enumerate(("inches", "pounds")):
         need(smallest[i] < usual[i] < largest[i], f"{unit} must go smallest < usual < largest")
-    need(largest[1] <= 700, "largest weight over 700 lb is beyond anything in the mod")
+    #need(largest[1] <= 700, "largest weight over 700 lb is beyond anything in the mod")
     need(len(rusty_says) <= 6, "rusty_says allows 6 lines at most")
     if swim_box:
         for s, box in swim_box.items():
@@ -305,20 +305,196 @@ SPOTS[:] = [replace(s, catches=" ".join(k for k, v in _ADD.items() if s.slug in 
 # ===================== YOUR FISH (edit below) =====================
 if __name__ == "__main__":
     NEW_FISH(
-        slug="lorem-ipsum",
-        name="Lorem",               # keep short: see the 140-character warning
+        slug="oarfish",
+        name="Giant Oarfish",               # keep short: see the 140-character warning
         spots=["tillamook"],
         zone=9,
+        usual=(300, 20),
+        smallest=(200, 15),
+        largest=(500, 30),
+        law="Lorem ipsum dolor sit amet",
+        idle="ambusher",            # closest to "doesn't move"
+        lures=["float"],
+        solitary=False,
+        art_file="tilly_catches.png",
+        art_cell=(0, 0),
+        rusty_says=["Beware this harbringer of doom, an resident of unknown abysses."],
+    )
+    NEW_FISH(
+        slug="angler",
+        name="Black Anglerfish",               # keep short: see the 140-character warning
+        spots=["tillamook"],
+        zone=0,
         usual=(14, 2),
         smallest=(8, 0.4),
         largest=(30, 20),
         law="Lorem ipsum dolor sit amet",
         idle="ambusher",            # closest to "doesn't move"
         lures=["float"],
-        solitary=True,
-        art_file="catches.png",     # demo: borrows the puffer picture
+        solitary=False,
+        art_file="tilly_catches.png",
         art_cell=(1, 0),
-        rusty_says=["Lorem ipsum dolor sit amet, consectetur adipiscing elit."],
+        rusty_says=["A visitor from the hadopelagic, yearning to rise to the Sun."],
+    )
+    NEW_FISH(
+        slug="sawfish",
+        name="Broad Sawfish",               # keep short: see the 140-character warning
+        spots=["tillamook"],
+        zone=1,
+        usual=(300, 200),
+        smallest=(200, 150),
+        largest=(500, 300),
+        law="Lorem ipsum dolor sit amet",
+        idle="ambusher",            # closest to "doesn't move"
+        lures=["float"],
+        solitary=False,
+        art_file="tilly_catches.png",
+        art_cell=(0, 1),
+        rusty_says=["A dangerous tyrant from the muck at the bottom of the sea."],
+    )
+    NEW_FISH(
+        slug="lingcod",
+        name="Lingcod",               # keep short: see the 140-character warning
+        spots=["tillamook"],
+        zone=1,
+        usual=(14, 2),
+        smallest=(8, 0.4),
+        largest=(60, 50),
+        law="Lorem ipsum dolor sit amet",
+        idle="ambusher",            # closest to "doesn't move"
+        lures=["float"],
+        solitary=False,
+        art_file="tilly_catches.png",
+        art_cell=(1, 1),
+        rusty_says=["A pedestrian pescetarian known up and down the coast."],
+    )
+    NEW_FISH(
+        slug="goblin",
+        name="Goblin Shark",               # keep short: see the 140-character warning
+        spots=["tillamook"],
+        zone=1,
+        usual=(60, 20),
+        smallest=(20, 5),
+        largest=(120, 400),
+        law="Lorem ipsum dolor sit amet",
+        idle="ambusher",            # closest to "doesn't move"
+        lures=["float"],
+        solitary=False,
+        art_file="tilly_catches.png",
+        art_cell=(0, 2),
+        rusty_says=["A power-mad fiend, said to be blazed in the fires of Hell itself."],
+    )
+    NEW_FISH(
+        slug="hatchet",
+        name="Hatchet Fish",               # keep short: see the 140-character warning
+        spots=["tillamook"],
+        zone=1,
+        usual=(20, 10),
+        smallest=(8, 0.4),
+        largest=(30, 20),
+        law="Lorem ipsum dolor sit amet",
+        idle="ambusher",            # closest to "doesn't move"
+        lures=["float"],
+        solitary=False,
+        art_file="tilly_catches.png",
+        art_cell=(1, 2),
+        rusty_says=["Tremble at the sight of this berserker, hitman from the depths."],
+    )
+    NEW_FISH(
+        slug="bass",
+        name="White Sea Bass",               # keep short: see the 140-character warning
+        spots=["tillamook"],
+        zone=1,
+        usual=(60, 20),
+        smallest=(20, 5),
+        largest=(120, 400),
+        law="Lorem ipsum dolor sit amet",
+        idle="ambusher",            # closest to "doesn't move"
+        lures=["float"],
+        solitary=False,
+        art_file="tilly_catches_2.png",
+        art_cell=(0, 0),
+        rusty_says=["A delicious dish, a gorgeous fish."],
+    )
+    NEW_FISH(
+        slug="metroid",
+        name="Larval Metroid",               # keep short: see the 140-character warning
+        spots=["tillamook"],
+        zone=1,
+        usual=(30, 15),
+        smallest=(8, 0.4),
+        largest=(50, 40),
+        law="Lorem ipsum dolor sit amet",
+        idle="ambusher",            # closest to "doesn't move"
+        lures=["float"],
+        solitary=False,
+        art_file="tilly_catches_2.png",
+        art_cell=(1, 0),
+        rusty_says=["An extraterrestrial child, visiting our Earth from the Stars."],
+    )
+    NEW_FISH(
+        slug="carrion",
+        name="Carrion",               # keep short: see the 140-character warning
+        spots=["tillamook"],
+        zone=1,
+        usual=(14, 2),
+        smallest=(8, 0.4),
+        largest=(120, 2000),
+        law="Lorem ipsum dolor sit amet",
+        idle="ambusher",            # closest to "doesn't move"
+        lures=["float"],
+        solitary=False,
+        art_file="tilly_catches_2.png",
+        art_cell=(0, 1),
+        rusty_says=["An amorphous blob of unknown origin. Beware its grasp."],
+    )
+    NEW_FISH(
+        slug="lionfish",
+        name="Lionfish",               # keep short: see the 140-character warning
+        spots=["tillamook"],
+        zone=1,
+        usual=(14, 2),
+        smallest=(12, 1),
+        largest=(30, 30),
+        law="Lorem ipsum dolor sit amet",
+        idle="ambusher",            # closest to "doesn't move"
+        lures=["float"],
+        solitary=False,
+        art_file="tilly_catches_2.png",
+        art_cell=(1, 1),
+        rusty_says=["A venomous midwater stalker. Its barbs are worse than its bite."],
+    )
+    NEW_FISH(
+        slug="b-grouper",
+        name="Black Grouper",               # keep short: see the 140-character warning
+        spots=["tillamook"],
+        zone=1,
+        usual=(60, 100),
+        smallest=(40, 20),
+        largest=(96, 800),
+        law="Lorem ipsum dolor sit amet",
+        idle="ambusher",            # closest to "doesn't move"
+        lures=["float"],
+        solitary=False,
+        art_file="tilly_catches_2.png",
+        art_cell=(0, 2),
+        rusty_says=["Overlarge cretin of the depths. Its hunger knows no bounds."],
+    )
+    NEW_FISH(
+        slug="barry",
+        name="Barracuda",               # keep short: see the 140-character warning
+        spots=["tillamook"],
+        zone=1,
+        usual=(60, 20),
+        smallest=(20, 5),
+        largest=(72, 150),
+        law="Lorem ipsum dolor sit amet",
+        idle="ambusher",            # closest to "doesn't move"
+        lures=["float"],
+        solitary=False,
+        art_file="tilly_catches_2.png",
+        art_cell=(1, 2),
+        rusty_says=["A razor-sharp predator built for speed. Fear its power!"],
     )
     # Second fish? Copy the NEW_FISH(...) block here and change the values.
     BUILD()

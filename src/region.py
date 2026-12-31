@@ -61,7 +61,7 @@ SPOTS = [
         79,
         -69,
         "Fish the pier from the river. Try fiddler crabs for sheepshead.",
-        "sheepshead spadefish mangrove-snapper pinfish whiting flounder hardhead croaker puffer lane-snapper sea-robin",
+        "sheepshead spadefish mangrove-snapper flounder hardhead croaker puffer lane-snapper sea-robin",
     ),
     Spot(
         2,
@@ -109,3 +109,28 @@ SPOTS = [
         "ray cownose-ray whiting flounder lizardfish pinfish bonnethead puffer seatrout croaker",
     ),
 ]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# >>> NEW_SPOT
+import my_spots
+my_spots.apply(SPOTS)
+# <<< NEW_SPOT
+
+# >>> NEW_FISH
+from dataclasses import replace
+_ADD = {'oarfish': ['tillamook'], 'angler': ['tillamook'], 'sawfish': ['tillamook'], 'lingcod': ['tillamook'], 'goblin': ['tillamook'], 'hatchet': ['tillamook'], 'bass': ['tillamook'], 'metroid': ['tillamook'], 'carrion': ['tillamook'], 'lionfish': ['tillamook'], 'b-grouper': ['tillamook'], 'barry': ['tillamook']}
+SPOTS[:] = [replace(s, catches=" ".join(k for k, v in _ADD.items() if s.slug in v) or "-") for s in SPOTS]
+# <<< NEW_FISH

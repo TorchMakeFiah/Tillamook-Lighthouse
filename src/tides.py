@@ -32,7 +32,7 @@ class Title:
         self.preview=preview
         self.root=default_root()
         self.events=queue.Queue()
-        win.title(APP+'   •   Unofficial Cast n Chill expansion')
+        win.title('Tillamook Lighthouse')
         win.configure(bg=BG)
         win.resizable(False,False)
         win.protocol('WM_DELETE_WINDOW',self.quit)
@@ -40,11 +40,11 @@ class Title:
         W=min(944,win.winfo_screenwidth()-70,int((win.winfo_screenheight()-254)*16/9))
         H=round(W*9/16)
         win.geometry(f'{W}x{H+158}+{(win.winfo_screenwidth()-W)//2}+{max(10,(win.winfo_screenheight()-H-200)//2)}')
-        self.image=ImageTk.PhotoImage(Image.open(BASE/'tides.jpg').resize((W,H),Image.Resampling.LANCZOS))
+        self.image=ImageTk.PhotoImage(Image.open(BASE/'launcher.jpg').resize((W,H),Image.Resampling.LANCZOS))
         self.sky=tk.Canvas(win,width=W,height=H,highlightthickness=0,bg=BG)
         self.sky.pack()
         self.sky.create_image(0,0,anchor='nw',image=self.image)
-        self.sky.create_text(20,H-18,text='An unofficial Cast n Chill expansion by Michael Perry',fill=FG,font=('Segoe UI',10,'bold'),anchor='w')
+        self.sky.create_text(20,H-18,text='Tillamook Lighthouse by TorchMakeFiah, based on Tides of the Halifax by Michael Perry',fill=FG,font=('Segoe UI',10,'bold'),anchor='w')
         self.tick=0
         self.shine(W,H)
         self.buttons=[]
@@ -59,7 +59,7 @@ class Title:
             return b
         bar=tk.Frame(win,bg=BG)
         bar.pack(fill='x',padx=18,pady=(14,0))
-        self.play=button(bar,'Play Halifax River',lambda:self.request(MOD,True),True)
+        self.play=button(bar,'Play Oregon Coast',lambda:self.request(MOD,True),True)
         self.play.pack(side='left',fill='x',expand=True,padx=(0,6))
         button(bar,'Play original',lambda:self.request(STOCK,True)).pack(side='left',fill='x',expand=True,padx=(6,0))
         self.info=tk.StringVar()

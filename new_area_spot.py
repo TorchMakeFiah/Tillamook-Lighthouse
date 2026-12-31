@@ -120,7 +120,7 @@ def new_spot(
         _need(name in BUILT_IN or name in mine, f"cannot include '{name}'. Built in: {BUILT_IN}. Custom: {mine}")
     for f in (background, foreground):
         if f:
-            _png(f, (1080, 310))
+            _png(f)
     for e in extras:
         _need(len(e) == 3, "each extra is (file, x, y)")
         _png(e[0])
@@ -193,6 +193,12 @@ def _hide(track):
 def _load(name, time):
     from habitat import LIGHT
     im = Image.open(HERE / name).convert("RGBA")
+    # backgrounds and foregrounds get centred on a 1080 x 310 canvas
+    layers = [c[k] for c in SPOTS_CONF.values() for k in ("background", "foreground")]
+    if name in layers:
+        canvas = Image.new("RGBA", (1080, 310))
+        canvas.paste(im, ((1080 - im.width) // 2, 310 - im.height))
+        im = canvas
     bands = [b.point(lambda v, m=m: min(255, round(v * m))) for b, m in zip(im.split(), LIGHT[time])]
     return Image.merge("RGBA", (*bands, im.getchannel("A")))
 
@@ -408,6 +414,9 @@ if __name__ == "__main__":
         include=["weed"],
         background="tilly_bg.png",            # e.g. "tilly_back.png" (1080x310)
         foreground=None,            # e.g. "tilly_front.png" (1080x310)
+        depth=236,          # how deep the riverbed is, 150-300
+        bottom="mud",     # "mud", "sand" or "mixed"
+        wind=8,             # 0-10
     )
     # A locked second spot would look like this:
     # new_spot(coast, key="head", title="Tillamook Head", pin=(20, -30),

@@ -104,7 +104,29 @@ FISH = {
 
 
 # >>> NEW_FISH
-FISH['lorem-ipsum'] = Fish((14, 2), (8, 0.4), 30, 20, 'Lorem ipsum dolor sit amet',
+FISH['oarfish'] = Fish((300, 20), (200, 15), 500, 30, 'Lorem ipsum dolor sit amet',
+    'ambusher', 'steady', 'diver', 'stoic', 'common', 'custom')
+FISH['angler'] = Fish((14, 2), (8, 0.4), 30, 20, 'Lorem ipsum dolor sit amet',
+    'ambusher', 'steady', 'diver', 'stoic', 'common', 'custom')
+FISH['sawfish'] = Fish((300, 200), (200, 150), 500, 300, 'Lorem ipsum dolor sit amet',
+    'ambusher', 'steady', 'diver', 'stoic', 'common', 'custom')
+FISH['lingcod'] = Fish((14, 2), (8, 0.4), 60, 50, 'Lorem ipsum dolor sit amet',
+    'ambusher', 'steady', 'diver', 'stoic', 'common', 'custom')
+FISH['goblin'] = Fish((60, 20), (20, 5), 120, 400, 'Lorem ipsum dolor sit amet',
+    'ambusher', 'steady', 'diver', 'stoic', 'common', 'custom')
+FISH['hatchet'] = Fish((20, 10), (8, 0.4), 30, 20, 'Lorem ipsum dolor sit amet',
+    'ambusher', 'steady', 'diver', 'stoic', 'common', 'custom')
+FISH['bass'] = Fish((60, 20), (20, 5), 120, 400, 'Lorem ipsum dolor sit amet',
+    'ambusher', 'steady', 'diver', 'stoic', 'common', 'custom')
+FISH['metroid'] = Fish((30, 15), (8, 0.4), 50, 40, 'Lorem ipsum dolor sit amet',
+    'ambusher', 'steady', 'diver', 'stoic', 'common', 'custom')
+FISH['carrion'] = Fish((14, 2), (8, 0.4), 120, 2000, 'Lorem ipsum dolor sit amet',
+    'ambusher', 'steady', 'diver', 'stoic', 'common', 'custom')
+FISH['lionfish'] = Fish((14, 2), (12, 1), 30, 30, 'Lorem ipsum dolor sit amet',
+    'ambusher', 'steady', 'diver', 'stoic', 'common', 'custom')
+FISH['b-grouper'] = Fish((60, 100), (40, 20), 96, 800, 'Lorem ipsum dolor sit amet',
+    'ambusher', 'steady', 'diver', 'stoic', 'common', 'custom')
+FISH['barry'] = Fish((60, 20), (20, 5), 72, 150, 'Lorem ipsum dolor sit amet',
     'ambusher', 'steady', 'diver', 'stoic', 'common', 'custom')
 # <<< NEW_FISH
 def limits(k):

@@ -13,10 +13,10 @@ from PIL import Image
 # ---------------- knobs: change these ----------------
 PLACES = (-350, -120, 180, 390)  # left/right position of each clump (0 = middle)
 HEIGHT_Y = -166    # up/down of the clump's centre (below 0 = underwater)
-FRAMES = 8         # pictures per wave; more = smoother
-SPEED_MS = 500     # time per picture; bigger = slower, dreamier
-BEND = 20           # how far the tips sway, in pixels
-RIPPLES = 2.5      # number of S-bends from root to tip
+FRAMES = 80         # pictures per wave; more = smoother
+SPEED_MS = 1500     # time per picture; bigger = slower, dreamier
+BEND = 5           # how far the tips sway, in pixels
+RIPPLES = 0.5      # number of S-bends from root to tip
 SEE_THROUGH = 0.55  # share of pixels kept: 1 = solid, 0.5 = lacy
 GLOW = (110, 170, 190)  # ghostly colour (red, green, blue)
 GLOW_MIX = 0.35    # 0 = original colours, 1 = all glow colour

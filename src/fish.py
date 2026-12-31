@@ -35,7 +35,18 @@ ROSTER = {
 }
 
 # >>> NEW_FISH
-ROSTER['lorem-ipsum'] = 'Lorem'
+ROSTER['oarfish'] = 'Giant Oarfish'
+ROSTER['angler'] = 'Black Anglerfish'
+ROSTER['sawfish'] = 'Broad Sawfish'
+ROSTER['lingcod'] = 'Lingcod'
+ROSTER['goblin'] = 'Goblin Shark'
+ROSTER['hatchet'] = 'Hatchet Fish'
+ROSTER['bass'] = 'White Sea Bass'
+ROSTER['metroid'] = 'Larval Metroid'
+ROSTER['carrion'] = 'Carrion'
+ROSTER['lionfish'] = 'Lionfish'
+ROSTER['b-grouper'] = 'Black Grouper'
+ROSTER['barry'] = 'Barracuda'
 # <<< NEW_FISH
 SHEETS = (
     ('bonnethead','sharpnose','blacktip','lizardfish','whiting','redfish'),
@@ -79,7 +90,7 @@ def catch_cells(path):
 @cache
 def sprite_source(slug):
     # >>> NEW_FISH
-    mine = {'lorem-ipsum': ('catches.png', (1, 0))}
+    mine = {'oarfish': ('tilly_catches.png', (0, 0)), 'angler': ('tilly_catches.png', (1, 0)), 'sawfish': ('tilly_catches.png', (0, 1)), 'lingcod': ('tilly_catches.png', (1, 1)), 'goblin': ('tilly_catches.png', (0, 2)), 'hatchet': ('tilly_catches.png', (1, 2)), 'bass': ('tilly_catches_2.png', (0, 0)), 'metroid': ('tilly_catches_2.png', (1, 0)), 'carrion': ('tilly_catches_2.png', (0, 1)), 'lionfish': ('tilly_catches_2.png', (1, 1)), 'b-grouper': ('tilly_catches_2.png', (0, 2)), 'barry': ('tilly_catches_2.png', (1, 2))}
     if slug in mine:
         file, cell = mine[slug]
         im = Image.open(Path(__file__).with_name(file)).convert('RGBA')

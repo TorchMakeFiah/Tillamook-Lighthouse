@@ -72,6 +72,20 @@ RULES = {
         "Bull shark pup! They're born small and come up the river where the big sharks won't follow.",
         "Lagoon next door's one of their main nurseries on this whole coast.")),
 }
+# >>> NEW_FISH
+RULES['halifax-rule-' + 'oarfish'] = ('oarfish', ('Beware this harbringer of doom, an resident of unknown abysses.',))
+RULES['halifax-rule-' + 'angler'] = ('angler', ('A visitor from the hadopelagic, yearning to rise to the Sun.',))
+RULES['halifax-rule-' + 'sawfish'] = ('sawfish', ('A dangerous tyrant from the muck at the bottom of the sea.',))
+RULES['halifax-rule-' + 'lingcod'] = ('lingcod', ('A pedestrian pescetarian known up and down the coast.',))
+RULES['halifax-rule-' + 'goblin'] = ('goblin', ('A power-mad fiend, said to be blazed in the fires of Hell itself.',))
+RULES['halifax-rule-' + 'hatchet'] = ('hatchet', ('Tremble at the sight of this berserker, hitman from the depths.',))
+RULES['halifax-rule-' + 'bass'] = ('bass', ('A delicious dish, a gorgeous fish.',))
+RULES['halifax-rule-' + 'metroid'] = ('metroid', ('An extraterrestrial child, visiting our Earth from the Stars.',))
+RULES['halifax-rule-' + 'carrion'] = ('carrion', ('An amorphous blob of unknown origin. Beware its grasp.',))
+RULES['halifax-rule-' + 'lionfish'] = ('lionfish', ('A venomous midwater stalker. Its barbs are worse than its bite.',))
+RULES['halifax-rule-' + 'b-grouper'] = ('b-grouper', ('Overlarge cretin of the depths. Its hunger knows no bounds.',))
+RULES['halifax-rule-' + 'barry'] = ('barry', ('A razor-sharp predator built for speed. Fear its power!',))
+# <<< NEW_FISH
 MOUNTS = {          # slot: fish, home spot, hours (time-of-day flags), Rusty before, Rusty after
     1: ("black-drum", "dunlawton", 8, (
         "That empty board? That's for <style=hint>Old Boomer</style>.",

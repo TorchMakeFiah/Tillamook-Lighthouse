@@ -205,6 +205,20 @@ TACKLE = {
     "sea-robin": (1, 2, "dropshot"),
     "toadfish": (2, 1, "dropshot jighead"),
 }
+# >>> NEW_FISH
+TACKLE['oarfish'] = (3, 3, 'float')
+TACKLE['angler'] = (3, 3, 'float')
+TACKLE['sawfish'] = (3, 3, 'float')
+TACKLE['lingcod'] = (3, 3, 'float')
+TACKLE['goblin'] = (3, 3, 'float')
+TACKLE['hatchet'] = (3, 3, 'float')
+TACKLE['bass'] = (3, 3, 'float')
+TACKLE['metroid'] = (3, 3, 'float')
+TACKLE['carrion'] = (3, 3, 'float')
+TACKLE['lionfish'] = (3, 3, 'float')
+TACKLE['b-grouper'] = (3, 3, 'float')
+TACKLE['barry'] = (3, 3, 'float')
+# <<< NEW_FISH
 import biology
 STATS = {k: (*biology.FISH[k].typical, *v) for k, v in TACKLE.items()}
 LIMITS = {k: biology.limits(k) for k in TACKLE}
@@ -548,11 +562,11 @@ def labels(shared, english):
     eo.save_typetree(et)
     for i, (table, key, text) in enumerate(
         [
-            ("Area", "halifax", "Halifax River"),
+            ("Area", "halifax", 'Oregon Coast'),
             (
                 "Items",
                 "halifax-desc",
-                "Fish the estuary from Port Orange to Ponce Inlet.",
+                'Fish the waters off Tillamook Head.',
             ),
         ]
     ):
@@ -634,6 +648,21 @@ FLOOR_X = (330, 450)
 SOLITARY = ("blacktip", "sharpnose", "bonnethead", "ray", "redfish", "flounder", "grouper", "snook", "bull-shark", "toadfish")
 
 
+# >>> NEW_FISH
+ZONES['oarfish'] = 9
+ZONES['angler'] = 0
+ZONES['sawfish'] = 1
+ZONES['lingcod'] = 1
+ZONES['goblin'] = 1
+ZONES['hatchet'] = 1
+ZONES['bass'] = 1
+ZONES['metroid'] = 1
+ZONES['carrion'] = 1
+ZONES['lionfish'] = 1
+ZONES['b-grouper'] = 1
+ZONES['barry'] = 1
+SWIM_BOX = {}
+# <<< NEW_FISH
 def populate(scene, spot):
     import progress
     legends = {m[0]: m for m in progress.MOUNTS.values()}
@@ -644,6 +673,11 @@ def populate(scene, spot):
             continue
         s = deepcopy(old[zone])
         s["fish"] = PREFIX + k
+        # >>> NEW_FISH
+        if (k, spot.slug) in SWIM_BOX:
+            x, width = SWIM_BOX[k, spot.slug]
+            s["worldBounds"].update(x=x, width=width)
+        # <<< NEW_FISH
         # The stock zones carry their own fish's hours and trophy sizes: zone 4 is one big salmon at dusk only.
         s["timesOfDay"] = 15
         # The two legends of Rusty's wall never turn up at trophy size by chance: see below.
