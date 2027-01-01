@@ -1,0 +1,22 @@
+{
+ "tillamook": [
+  {
+   "layer": "back",
+   "x": 541,
+   "y": 162,
+   "scale": 100,
+   "hue": 0,
+   "saturation": 100,
+   "contrast": 100,
+   "brightness": 100,
+   "cols": 1,
+   "rows": 1,
+   "frames": [
+    0
+   ],
+   "ms": 200,
+   "glow": false,
+   "file": "tilly_bg.png"
+  }
+ ]
+}
