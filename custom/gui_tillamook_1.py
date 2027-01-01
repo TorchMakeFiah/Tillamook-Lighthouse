@@ -1,0 +1,2 @@
+def creatures(spot_key):
+    return [dict(frames=['gui_tillamook_1_0.png', 'gui_tillamook_1_1.png', 'gui_tillamook_1_2.png', 'gui_tillamook_1_3.png', 'gui_tillamook_1_4.png', 'gui_tillamook_1_5.png', 'gui_tillamook_1_6.png', 'gui_tillamook_1_7.png'], steps=[(0, -95, -231, 150), (1, -95, -231, 150), (2, -95, -231, 150), (3, -95, -231, 150), (4, -95, -231, 150), (5, -95, -231, 150), (6, -95, -231, 150), (7, -95, -231, 150)], depth=17)]

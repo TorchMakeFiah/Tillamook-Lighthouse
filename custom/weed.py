@@ -12,7 +12,7 @@ from PIL import Image
 
 # ---------------- knobs: change these ----------------
 PLACES = (-350, -120, 180, 390)  # left/right position of each clump (0 = middle)
-HEIGHT_Y = -166    # up/down of the clump's centre (below 0 = underwater)
+HEIGHT_Y = -256    # up/down of the clump's centre (below 0 = underwater)
 FRAMES = 80         # pictures per wave; more = smoother
 SPEED_MS = 1500     # time per picture; bigger = slower, dreamier
 BEND = 5           # how far the tips sway, in pixels

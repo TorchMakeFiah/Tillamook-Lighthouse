@@ -19,12 +19,6 @@ include=[...] can use any of these at any spot:
 They appear where the original code put them, so check the preview (a car with
 no bridge will look odd). Also the name of any file in your custom folder.
 
-fauna.py	anglers, fiddlers, mullet, crawling crabs, terns, turtle, jelly, alligator, sandpipers, cormorant
-life.py	trees, grass, birds, osprey, blue crabs, shrimp
-lagoon.py	anchovies, manatee, terrapin, pelicans
-wind.py, tide.py	clouds, ripples, spray, raccoon
-traffic.py, dolphin.py, beacon.py	boats and cars, dolphins, light beam
-
 CUSTOM CREATURES: make a folder "custom" next to src. custom\seal.py:
 
     def creatures(spot_key):
@@ -120,7 +114,7 @@ def new_spot(
         _need(name in BUILT_IN or name in mine, f"cannot include '{name}'. Built in: {BUILT_IN}. Custom: {mine}")
     for f in (background, foreground):
         if f:
-            _png(f)
+            _png(f, (1080, 310))
     for e in extras:
         _need(len(e) == 3, "each extra is (file, x, y)")
         _png(e[0])
@@ -167,7 +161,8 @@ def custom(key, tools):
     out = []
     for name in SPOTS_CONF[key]["custom"]:
         for n, c in enumerate(_module(name).creatures(key)):
-            pics = [f if isinstance(f, Image.Image) else Image.open(HERE / ("custom_" + f)).convert("RGBA") for f in c["frames"]]
+            pics = [f if isinstance(f, Image.Image) else Image.open(HERE / ("custom_" + f)).convert("RGBA")
+                    for f in c["frames"]]
             label = "custom-%s-%d" % (name.replace("_", "-"), n + 1)
             seq = [("start", [tuple(step) for step in c["steps"]], [["start"]], 1)]
             out.append(life.track(*tools, label, label, (0, 0, c.get("depth", 3)), pics, seq))
@@ -193,12 +188,6 @@ def _hide(track):
 def _load(name, time):
     from habitat import LIGHT
     im = Image.open(HERE / name).convert("RGBA")
-    # backgrounds and foregrounds get centred on a 1080 x 310 canvas
-    layers = [c[k] for c in SPOTS_CONF.values() for k in ("background", "foreground")]
-    if name in layers:
-        canvas = Image.new("RGBA", (1080, 310))
-        canvas.paste(im, ((1080 - im.width) // 2, 310 - im.height))
-        im = canvas
     bands = [b.point(lambda v, m=m: min(255, round(v * m))) for b, m in zip(im.split(), LIGHT[time])]
     return Image.merge("RGBA", (*bands, im.getchannel("A")))
 
@@ -401,26 +390,13 @@ def test_spot(key, time="day", seconds=4, open_it=True):
 
 # ===================== YOUR AREA AND SPOTS (edit below) =====================
 if __name__ == "__main__":
-    coast = new_area("Oregon Coast", "Fish the waters off Tillamook Head.")
-
-    new_spot(
-        area=coast,
-        key="tillamook",
-        title="Tillamook Rock",
-        pin=(79, -69),
-        hint="Fish the rocks below Terrible Tilly.",
-        unlocker=None,              # open from the start
-        water=("3a4a5c", "0f1720", "34465a", "5a6878"),
-        include=["weed"],
-        background="tilly_bg.png",            # e.g. "tilly_back.png" (1080x310)
-        foreground=None,            # e.g. "tilly_front.png" (1080x310)
-        depth=236,          # how deep the riverbed is, 150-300
-        bottom="mud",     # "mud", "sand" or "mixed"
-        wind=8,             # 0-10
-    )
-    # A locked second spot would look like this:
-    # new_spot(coast, key="head", title="Tillamook Head", pin=(20, -30),
-    #          hint="Under the cliffs.", unlocker="lorem-ipsum")
-
+    # Your spots come from spots.json, written by spot_gui_generator.py.
+    path = ROOT / "spots.json"
+    _need(path.is_file(), "spots.json not found: click Implement in spot_gui_generator.py")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    area = new_area(*data["area"])
+    for spot in data["spots"]:
+        new_spot(area, **spot)
     BUILD()
-    test_spot("tillamook", "day")
+    for spot in data["spots"]:
+        test_spot(spot["key"], open_it=False)

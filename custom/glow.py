@@ -1,51 +1,64 @@
-"""Glow. Goes in the custom folder.
-
-Two uses:
-  1. include=["glow"] in new_spot: pulsing motes drift underwater.
-  2. In other custom files:  from custom_glow import glow
-                             picture = glow(picture, color=(120, 255, 220))
-Only solid pixels are used (a dot pattern fakes the soft edge).
-"""
+"""Glows: a tiny spot (SIZE 1-2, e.g. an anglerfish lure) or a soft orb. Goes in custom\\."""
 import math
 import random
 from PIL import Image, ImageDraw, ImageFilter
 
-# ---------- knobs for the motes ----------
-COUNT = 14
-COLOR = (130, 255, 210)
-SPEED_MS = 200          # bigger = slower pulse
-# -----------------------------------------
-_PATTERN = (0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5)
+COUNT = 12           # how many (1-40); use 1 for a lure
+SIZE = 3             # core diameter: 1-2 = spot, bigger = orb
+GLOW_COLOR = (130, 255, 210)
+COLOR_VARIANCE = 30  # random colour shift (0-120)
+BRIGHTNESS = 80      # halo strength, % (0-100)
+PULSE_MS = 2000      # one pulse, milliseconds (smaller = more often)
+FADE = 70            # how far it dims between pulses, % (0-100)
+SPOT_X = 10          # middle of the group
+SPOT_Y = -110        # underwater is negative
+SPREAD_X = 300       # 0 = exactly at SPOT_X
+SPREAD_Y = 80
+DRIFT = 4            # gentle bobbing in pixels
+_B = (0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5)
+_FRAMES = 8
 
 
-def glow(image, color=COLOR, radius=8, strength=0.7):
-    """Return image with a halo. It grows by radius on every side, so it stays centred."""
+def glow(image, color=(130, 255, 210), radius=8, strength=0.7):
+    """Add a dotted halo around any picture (also used by other custom files)."""
     image = image.convert("RGBA")
     size = (image.width + radius * 2, image.height + radius * 2)
     mask = Image.new("L", size)
     mask.paste(image.getchannel("A"), (radius, radius))
-    mask = mask.filter(ImageFilter.GaussianBlur(radius / 2))
+    mask = mask.filter(ImageFilter.GaussianBlur(max(0.5, radius / 2)))
     peak = max(1, mask.getextrema()[1])
     halo = Image.new("RGBA", size)
     for y in range(size[1]):
         for x in range(size[0]):
-            if mask.getpixel((x, y)) / peak * strength * 16 > _PATTERN[y % 4 * 4 + x % 4]:
+            if mask.getpixel((x, y)) / peak * strength * 16 > _B[y % 4 * 4 + x % 4]:
                 halo.putpixel((x, y), (*color, 255))
     halo.alpha_composite(image, (radius, radius))
     return halo
 
 
 def creatures(spot_key):
-    dot = Image.new("RGBA", (3, 3))
-    ImageDraw.Draw(dot).rectangle((0, 0, 2, 2), fill=(235, 255, 245, 255))
-    frames = [glow(dot, radius=7, strength=0.25 + 0.6 * (1 + math.sin(math.tau * i / 6)) / 2)
-              for i in range(6)]
-    rng = random.Random(spot_key)           # same places on every build
-    motes = []
-    for n in range(COUNT):
-        x, y = rng.randint(-350, 350), rng.randint(-200, -20)
-        order = [(i + n) % 6 for i in range(6)]
-        motes.append(dict(frames=frames, depth=3,
-                          steps=[(f, x, y + round(3 * math.sin(math.tau * k / 6)), SPEED_MS)
-                                 for k, f in enumerate(order)]))
-    return motes
+    rng = random.Random(spot_key + "glow")
+    size = max(1, min(40, SIZE))
+    v = abs(COLOR_VARIANCE)
+    out = []
+    for n in range(max(1, min(40, COUNT))):
+        color = tuple(max(0, min(255, c + rng.randint(-v, v))) for c in GLOW_COLOR)
+        core = Image.new("RGBA", (size, size))
+        ImageDraw.Draw(core).ellipse((0, 0, size - 1, size - 1),
+                                     fill=(*(min(255, c + 90) for c in color), 255))
+        frames = []
+        for i in range(_FRAMES):
+            level = 1 - FADE / 100 * (1 - math.cos(math.tau * i / _FRAMES)) / 2
+            strength = BRIGHTNESS / 100 * max(0, level)
+            # spots get a tight ring; orbs a halo that grows with size
+            frames.append(glow(core, color, max(2, size), strength))
+        x = SPOT_X + rng.randint(-abs(SPREAD_X), abs(SPREAD_X))
+        y = SPOT_Y + rng.randint(-abs(SPREAD_Y), abs(SPREAD_Y))
+        start = rng.randrange(_FRAMES) if COUNT > 1 else 0
+        steps = []
+        for k in range(_FRAMES):
+            bob = math.tau * k / _FRAMES
+            steps.append(((k + start) % _FRAMES, x + round(DRIFT * math.sin(bob + n)),
+                          y + round(DRIFT * math.cos(bob + n) / 2), max(20, PULSE_MS // _FRAMES)))
+        out.append(dict(frames=frames, steps=steps, depth=3))
+    return out
